@@ -1,3 +1,5 @@
+import { isInViewport } from "./utils.js";
+
 export class TocObserver {
   constructor() {
     this.doc;
@@ -39,7 +41,7 @@ export class TocObserver {
   }
 
   init = () => {
-    this.doc = document.querySelector("#content");
+    this.doc = document.querySelector("#doc-body");
     this.toc = document.querySelector("#TableOfContents");
     if (this.doc == undefined || this.toc == undefined) {
       return -1;
@@ -82,20 +84,6 @@ export class LocationHashHandler {
     this.hashChanged();
   }
 
-  isInViewport = (element) => {
-    const rect = element.getBoundingClientRect();
-    return (
-      rect.top >= 0 &&
-      rect.left >= 0 &&
-      rect.bottom <= (
-        globalThis.innerHeight || document.documentElement.clientHeight
-      ) &&
-      rect.right <= (
-        globalThis.innerWidth || document.documentElement.clientWidth
-      )
-    );
-  }
-
   hashChanged = (_) => {
     const anchors = this.toc?.querySelectorAll("a.reference.internal") || [];
     for (const anchor of anchors) {
@@ -108,7 +96,7 @@ export class LocationHashHandler {
       const toc_ref_elem = this.toc?.querySelector(toc_ref);
       if (toc_ref_elem) {
         toc_ref_elem.classList.add("active");
-        if (!this.isInViewport(toc_ref_elem)) {
+        if (!isInViewport(toc_ref_elem)) {
           toc_ref_elem.scrollIntoView({
             behavior: "smooth", block: "center"
           });

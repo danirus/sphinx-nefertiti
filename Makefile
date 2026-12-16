@@ -22,7 +22,6 @@ py-tests:  ## Run Python tests with coverage.
 	coverage erase
 	coverage run --source=sphinx_nefertiti -m pytest -ra
 	coverage report -m
-	@sh ./ccsvg.sh ||:
 
 js-tests:  ## Run JavaScript tests.
 	npm run test

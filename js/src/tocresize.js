@@ -4,8 +4,8 @@ export function resizeAsides() {
   let top = "";
 
   const nftt_page = document.querySelector(".nftt-page");
-  const nftt_content = document.querySelector(".nftt-content");
-  const nftt_content_child = document.querySelector(".nftt-content > div");
+  const nftt_content = document.querySelector("#content");
+  const doc_body_el = document.querySelector("#doc-body");
   const nftt_sidebar = document.querySelector(".nftt-sidebar");
   const backtotop_div = document.getElementById("back-to-top-container");
   const nftt_toc = document.querySelector(".nftt-toc");
@@ -24,17 +24,17 @@ export function resizeAsides() {
     return "";
   }
 
-  if (nftt_content_child == undefined)
+  if (doc_body_el == undefined)
     return "";
 
-  if (nftt_content_child.clientHeight < document.body.clientHeight) {
+  if (doc_body_el.clientHeight < document.body.clientHeight) {
     // The content of the document is shorter than the browser height.
     // The following values below mean:
     // 40px == 2.5rem of the margin-top of selector nftt-page, and
     // 24px == 1.5rem is the margin-bottom of selector nftt-page.
     const h = document.body.clientHeight - (header_h + footer_h + 40 + 24);
-    height = h < nftt_content_child.clientHeight
-      ? `height: ${nftt_content_child.clientHeight}px`
+    height = h < doc_body_el.clientHeight
+      ? `height: ${doc_body_el.clientHeight}px`
       : `height: ${h}px`;
   } else {
     height = `height: calc(100vh - ${header_h + 40}px)`;

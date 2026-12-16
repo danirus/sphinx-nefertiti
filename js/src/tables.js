@@ -2,7 +2,7 @@ export class TableHandler {
   wrapTables() {
     // Wrap tables with responsive container.
     const tables = document.querySelectorAll('table.docutils');
-    const central_col = document.querySelector("#content");
+    const central_col = document.querySelector("#doc-body");
     const nftt_modal = document.getElementById("nftt-modal");
 
     for (const table of tables) {
