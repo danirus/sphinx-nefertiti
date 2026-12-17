@@ -1,5 +1,12 @@
 # Change Log
 
+## [0.9.12] - 2026-12-17
+
+- The vertical bar displayed at the left side of the text in large viewports can be dragged left or right to expand or narrow the width of the document. When the width is changed, the value is displayed at the right side of the breadcrumbs bar. Next to it there is a reset link, that when clicked allow the user to return to the original value.
+- The value of the CSS property `display` of the class `.nftt-page`, in viewports equal or larger than XL (1200px), is no longer `grid` but `flex` instead.
+- Small fixes for viewports smaller than XL.
+- It no longer recomputes the height of the sidebar.
+
 ## [0.9.11] - 2026-11-02
 
 - Implements ticket [#114](https://github.com/danirus/sphinx-nefertiti/issues/114): Performance opportunity for font rendering (thanks to @DaveParillo).
