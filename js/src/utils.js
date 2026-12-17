@@ -20,3 +20,17 @@ export function isInViewport(element) {
     )
   );
 }
+
+export function updateScrollPaddingTop() {
+  let scroll_padding_top = -1;
+  const element = document.querySelector("html");
+  const header_h = element.querySelector("header")?.offsetHeight;
+  if (header_h != undefined) {
+    // 24 is aprox. amount of pixels in margin-top of nftt-page.
+    scroll_padding_top = header_h + 24;
+    element.setAttribute(
+      "style", `scroll-padding-top: ${scroll_padding_top}px`
+    );
+  }
+  return scroll_padding_top;
+}

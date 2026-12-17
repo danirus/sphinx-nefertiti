@@ -1,4 +1,4 @@
-// Inspired (an euphemism for copy-pasted-from) by:
+// Inspired by (almost an euphemism for copy-pasted-from):
 // https://js-pf5nj4.stackblitz.io
 
 export class ContentResizeHandle extends HTMLElement {
@@ -40,7 +40,6 @@ export class ContentResizeHandle extends HTMLElement {
     // Else check whether the viewport width is >= xxl, and
     // in such case, activate user's width for the content.
     const q = globalThis.matchMedia("(min-width: 1200px)");
-    console.log("Checking viewport size:", q);
     if (q.matches && resized_width) {
       this.state.content_el.style.setProperty("max-width", resized_width);
       this.state.badge_el.textContent = resized_width;

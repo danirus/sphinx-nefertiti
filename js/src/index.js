@@ -6,8 +6,7 @@ import { MenuHandler } from "./menu.js";
 import { selectActiveHeaderLink } from "./navbar.js";
 import { updateRepoMetrics } from "./repometrics.js";
 import { LocationHashHandler, TocObserver } from "./pagetoc.js";
-import { resizeAsides, updateScrollPaddingTop } from "./tocresize.js";
-import { isInViewport } from "./utils.js";
+import { isInViewport, updateScrollPaddingTop } from "./utils.js";
 import { feedVersionsMenu, updateVersion } from "./versions.js";
 import { ContentResizeHandle } from "./resize.js";  // Required.
 import { TableHandler } from "./tables.js";
@@ -161,26 +160,8 @@ function loadSphinxNefertiti() {
   // 'active' to the one corresponding to the current URL.
   selectActiveHeaderLink();
 
-  // -------------------------------------------------------------------
-  // On every page load, adjust the height of nftt-sidebar
-  // and nftt-toc, based on height of nftt-content.
+  // Adjest the height at which scrolling-to-top has to stop.
   updateScrollPaddingTop();
-  // resizeAsides();
-
-  // Register the function for every height change of the body.
-  // Additionally they will be called once when the page loads,
-  // at the bottom of this function.
-  const content_observer = new ResizeObserver(entries => {
-    // The header may be one or two rows.
-    const header_h = document.querySelector("header")?.offsetHeight;
-    document.body.style.paddingTop = `${header_h + 4}px`;
-    updateScrollPaddingTop();
-    // resizeAsides();
-  });
-  const content_elem = document.querySelector("#doc-body");
-  if (content_elem) {
-    content_observer.observe(content_elem);
-  };
 
   // -------------------------------------------------------------------
   // Scroll the item from the left sidebar into view:

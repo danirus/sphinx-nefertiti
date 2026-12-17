@@ -9,7 +9,11 @@ import { getFixture, clearFixture } from '../helpers/fixture.js';
  */
 const doc_content = [ // The .nftt-content element.
   '<article id="content" class="nftt-content" role="main">',
-  '<div>',
+  '<content-resize-handle>',
+  '  <div class="vert-line"></div>',
+  '</content-resize-handle>',
+  '<div class="resizable-area"></div>',
+  '<div id="doc-body">',
   '  <section id="tutorial">',
   '    <span id="id1"></span>',
   '    <h1>Tutorial<a class="headerlink" href="#tutorial" ',
