@@ -15,7 +15,7 @@ from sphinx_nefertiti import (
     pygments,
 )
 
-__version__ = "0.9.12"
+__version__ = "0.10.0"
 
 pages_wo_index = ["genindex", "search"]
 

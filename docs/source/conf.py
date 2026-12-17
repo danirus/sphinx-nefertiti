@@ -25,6 +25,7 @@ docs_fmt_url = "https://sphinx-nefertiti.readthedocs.io/{release}/"
 releases = [
     "latest",
     release,
+    "0.9.11",
     "0.8.10",
     "0.7.5",
     "0.6.0",
