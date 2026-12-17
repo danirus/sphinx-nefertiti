@@ -113,6 +113,7 @@ body {
   }
 
   @include media-breakpoint-down(lg) {
+    max-width: 100%;
     padding: 1rem 2rem;
   }
 
@@ -125,14 +126,14 @@ body {
   flex-shrink: 1;
   grid-area: content;
   min-width: var(--content-min-width);
-  min-width: 1px;  // Fix width when nftt-content contains a `<pre>`. See https://github.com/twbs/bootstrap/issues/25410
+  min-width: 1px; // Fix width when nftt-content contains a `<pre>`. See https://github.com/twbs/bootstrap/issues/25410
   max-width: var(--content-max-width);
   font-family: var(--#{$prefix}documentation-font);
   font-size: var(--#{$prefix}documentation-font-size);
 
   @include media-breakpoint-down(xl) {
-    padding-right: 2rem;
-    padding-left: 2rem;
+    padding-right: 1rem;
+    padding-left: 1rem;
   }
 
   h1,
@@ -156,7 +157,7 @@ body {
     font-weight: inherit;
   }
 
-  > .resizable-area {
+  >.resizable-area {
     display: none;
   }
 
@@ -164,7 +165,7 @@ body {
     &.resizing {
       position: relative;
 
-      > .resizable-area {
+      >.resizable-area {
         position: absolute;
         top: 0;
         left: 0;
@@ -187,6 +188,10 @@ body {
 
   div {
     max-width: 100%;
+  }
+
+  @include media-breakpoint-down(xl) {
+    padding: 0;
   }
 }
 
@@ -283,7 +288,7 @@ content-resize-handle {
     li {
       color: var(--#{$prefix}foot2-link1);
 
-      + li::before {
+      +li::before {
         font-family: Verdana, Tahoma, sans-serif;
         content: "\002022";
 
