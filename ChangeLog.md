@@ -1,6 +1,6 @@
 # Change Log
 
-## [0.9.12] - 2026-12-17
+## [0.10.0] - 2026-12-17
 
 - The vertical bar displayed at the left side of the text in large viewports can be dragged left or right to expand or narrow the width of the document. When the width is changed, the value is displayed at the right side of the breadcrumbs bar. Next to it there is a reset link, that when clicked allow the user to return to the original value.
 - The value of the CSS property `display` of the class `.nftt-page`, in viewports equal or larger than XL (1200px), is no longer `grid` but `flex` instead.
