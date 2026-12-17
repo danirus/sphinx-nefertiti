@@ -54,6 +54,7 @@ class ColorsetHandler {
         this.applyColorset(color);
         this.updateDropdown(color, true);
         localStorage.setItem('snftt-colorset-changed-epoch', Date.now());
+        document.documentElement.scrollTop = 0;
       });
     };
 

@@ -25,15 +25,18 @@ img {
 }
 
 figure {
+  inline-size: fit-content;
+
   img {
     margin-bottom: 0;
   }
 
   figcaption {
     padding: 0 .35rem;
-    margin: 1rem 0 .5rem;
+    margin: 1rem auto .5rem;
     font-size: .85rem;
     text-align: center;
+    contain: inline-size;
 
     code * {
       font-size: .85rem;
@@ -52,7 +55,7 @@ figure {
     }
 
     img {
-      display: block;
+      // display: block;
       margin-right: auto;
       margin-left: auto;
     }
@@ -66,6 +69,17 @@ figure {
   &.align-left {
     float: left;
     margin: .4rem 1.8rem .4rem 0;
+
+    img {
+      // display: block;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    >.graphviz {
+      display: flex;
+      justify-content: center;
+    }
   }
 
   &.align-right {

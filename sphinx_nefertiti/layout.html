@@ -91,6 +91,10 @@
     {%- block extrahead %}{% endblock -%}
     <style>
       :root {
+        --sidebar-min-width: 300px;
+        --content-min-width: 570px;
+        --content-max-width: 780px;
+        --toc-min-width: 190px;
         --nftt-body-font-family: "{{ theme_sans_serif_font }}", var(--nftt-font-sans-serif) !important;
         --nftt-font-monospace: "{{ theme_monospace_font }}", var(--nftt-font-family-monospace) !important;
         --nftt-project-name-font: {% if theme_project_name_font %}"{{ theme_project_name_font }}", {% endif %}var(--nftt-body-font-family);
@@ -251,7 +255,11 @@
           </div>
         </aside>
         <article id="content" class="nftt-content" role="main">
-          <div>
+          <content-resize-handle>
+            <div class="vert-line"></div>
+          </content-resize-handle>
+          <div class="resizable-area"></div>
+          <div id="doc-body">
             {%- if pagename != "search" -%}
               {% include "breadcrumbs.html" %}
             {% endif %}
@@ -261,7 +269,7 @@
         </article>
         <aside class="nftt-toc">
           {% if not hidetoc %}
-          <div class="my-sm-1 my-lg-0 ps-xl-3 text-muted">
+          <div class="my-sm-1 my-lg-0 ps-xl-5 text-muted">
             <button class="btn btn-link p-lg-0 mb-2 mb-lg-0 text-decoration-none nftt-toc-toggle d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#tocContents" aria-expanded="false" aria-controls="tocContents"
             >{{ _('On this page') }} <i class="ms-2 bi bi-chevron-expand"></i></button>
             <div class="title d-none d-lg-block">

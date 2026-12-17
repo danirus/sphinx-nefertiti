@@ -32,13 +32,15 @@ export class BackToTop {
     this.prev_offset = Math.max(y_offset, 0);
   }
 
-  _scrollToTopHandler = (event) => {
-    event.preventDefault();
+  scrollToTopHandler = (event) => {
+    if (event) {
+      event.preventDefault();
+    }
     document.documentElement.scrollTop = 0;
   }
 
   init = () => {
     globalThis.addEventListener("scroll", this._scrollHandler, false);
-    this.btn.addEventListener("click", this._scrollToTopHandler, false);
+    this.btn.addEventListener("click", this.scrollToTopHandler, false);
   }
 }

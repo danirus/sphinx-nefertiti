@@ -3,6 +3,7 @@
 Nefertiti is a theme for [Sphinx](https://www.sphinx-doc.org/en/master/) that features:
 
 * Responsive design, based on [Bootstrap 5.3](https://getbootstrap.com/docs/5.3).
+* Users can adjust document's width in large screens.
 * Text input field to filter the **index**.
 * Font configuration compliant with [EU's GDPR](https://gdpr.eu/).
 * Different fonts can be used for different elements.
@@ -18,7 +19,7 @@ See it in action in [sphinx-themes.org](https://sphinx-themes.org/#theme-sphinx-
 
 ## Tested
 
-* [Tested against Sphinx 7.3, 7.4, 8.0 and 8.1](https://github.com/danirus/sphinx-nefertiti/actions/workflows/tests.yml), see matrix python-sphinx.
+* [Tested against Sphinx 7.3, 7.4, 8.0, 8.1, 9.0 and 9.1](https://github.com/danirus/sphinx-nefertiti/actions/workflows/tests.yml), see matrix python-sphinx.
 * [Tested with NodeJS v20](https://github.com/danirus/sphinx-nefertiti/actions/workflows/tests.yml), see javascript-tests.
 
 ## Index filtering

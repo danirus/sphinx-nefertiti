@@ -1,4 +1,4 @@
-<div class="d-flex flex-row justify-content-between">
+<div class="d-flex flex-row lh-lg justify-content-between align-items-center" id="DocTopNav">
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
       <li class="breadcrumb-item"><a href="{{ pathto(master_doc) }}">{{ _('Start') }}</a></li>
@@ -8,14 +8,17 @@
       <li class="breadcrumb-item active" aria-current="page">{{ title }}</li>
     </ol>
   </nav>
-  {% if show_source or has_source %}
-    <div class="fs085">
-      {%- if show_source and theme_docs_repository_url %}
-        <a href="{{ theme_docs_repository_url }}{{ pagename }}{{ page_source_suffix }}" rel="nofollow" aria-label="Show source of this document in the documentation repository"><i class="bi bi-pencil"></i></a>
-      {%- endif %}
-      {%- if has_source and sourcename %}
-        <a href="{{ pathto('_sources/' + sourcename, true)|e }}"  rel="nofollow" aria-label="Show source of this document"><i class="bi bi-file-earmark-code"></i></a>
-      {%- endif %}
+  <div class="fs085 d-flex align-items-center gap-1">
+    <div class="d-none d-flex align-items-center me-2">
+      <span id="resizedWidth" class="badge text-bg-primary"></span>
+      <a class="ms-1 me-2" id="resetResizedWidth" href="#"><i class="bi bi-arrow-clockwise"></i></a>
+      <div class="ms-2 vr"></div>
     </div>
-  {% endif %}
+    {%- if show_source and theme_docs_repository_url %}
+      <a href="{{ theme_docs_repository_url }}{{ pagename }}{{ page_source_suffix }}" rel="nofollow" aria-label="Show source of this document in the documentation repository"><i class="bi bi-pencil"></i></a>
+    {%- endif %}
+    {%- if has_source and sourcename %}
+      <a href="{{ pathto('_sources/' + sourcename, true)|e }}"  rel="nofollow" aria-label="Show source of this document"><i class="bi bi-file-earmark-code"></i></a>
+    {%- endif %}
+  </div>
 </div>

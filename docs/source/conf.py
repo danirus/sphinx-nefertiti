@@ -110,10 +110,6 @@ html_theme_options = {
     # "header_links_in_2nd_row": False,
     "header_links": [
         {
-            "text" : "Quick Start",
-            "link": "quick-start",
-        },
-        {
             "text": "Customize",
             "match": "/users-guide/customization/*",
             "dropdown": (
